@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - APEX</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ------------------- */
+        /* Basic Setup & Resets */
+        /* ------------------- */
+        :root {
+            --color-primary: orange; /* Main Orange Color */
+            --color-dark: black;     /* Dark Blue/Black Color */
+            --color-secondary: gray; /* Light Gray Background */
+            --color-text: black;     /* Standard Paragraph Text */
+            --color-heading: black;  /* Dark Heading Text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-heading);
+            font-weight: 600;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .section-title .subtitle {
+            font-size: 14px;
+            color: var(--color-text);
+            font-weight: 500;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin: 0;
+            padding-left: 20px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        /* ------------------- */
+        /* Header & Navigation */
+        /* ------------------- */
+        .header-top {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top-info span {
+            margin-right: 20px;
+        }
+
+        .header-top-social a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .main-nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--color-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--color-primary);
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+        }
+        
+        /* -------------- */
+        /* Page Header (for subpages) */
+        /* -------------- */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            color: white;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .page-header p a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* -------------- */
+        /* About Section */
+        /* -------------- */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex-basis: 45%;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        .experience-box {
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .experience-box .years {
+            font-size: 50px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .experience-box .text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .about-content {
+            flex-basis: 55%;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+        
+        .about-features {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .about-features span {
+            color: var(--color-heading);
+            font-weight: 500;
+        }
+
+        .about-features i {
+            color: var(--color-primary);
+            margin-right: 8px;
+        }
+
+
+        /* ------------------- */
+        /* Team Section */
+        /* ------------------- */
+        .team-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            flex: 1;
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100%;
+            margin-bottom: -40px; /* Pull the info box up */
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-member-info {
+            background-color: white;
+            padding: 60px 20px 20px 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .team-member-info h3 {
+            font-size: 20px;
+        }
+        
+        /* ------------- */
+        /* Footer       */
+        /* ------------- */
+        footer {
+            background-color: var(--color-dark);
+            color: gray; /* A light grey for text */
+            font-size: 15px;
+        }
+
+        .footer-main {
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col p i {
+            color: var(--color-primary);
+            margin-right: 10px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            margin-right: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li a {
+            color: gray;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .footer-col ul li a::before {
+            content: '\f054'; /* Font Awesome chevron right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid whitesmoke;
+            background: transparent;
+            color: white;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            background-color: black; /* A slightly darker shade */
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .copyright-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .copyright-content a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .copyright-content a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* -------------------- */
+        /* Back to Top Button */
+        /* -------------------- */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--color-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+        }
+
+        /* -------------------- */
+        /* Responsive Styles    */
+        /* -------------------- */
+
+        /* For Tablets and smaller devices (<= 992px) */
+        @media (max-width: 992px) {
+            .about-section {
+                flex-direction: column;
+            }
+
+            .about-image {
+                flex-basis: 100%;
+                margin-bottom: 70px; /* Add space for the experience box */
+            }
+
+            .about-content {
+                flex-basis: 100%;
+            }
+
+            .team-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .team-member {
+                width: 100%;
+                max-width: 450px; /* Limit team member width */
+            }
+            
+            .footer-grid {
+                flex-wrap: wrap; /* Allow footer columns to wrap */
+            }
+
+            .footer-col {
+                flex-basis: 45%; /* Make footer 2 columns */
+                margin-bottom: 30px;
+            }
+        }
+
+        /* For Mobile devices (<= 768px) */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            /* Header */
+            .header-top-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .main-nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding-left: 0; /* Remove default ul padding */
+            }
+            
+            .nav-links li {
+                margin-left: 0;
+            }
+
+            /* Page Header */
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            /* About Section */
+            .experience-box {
+                left: 0;
+                top: auto;
+                bottom: -50px; /* Position below the image */
+                transform: translateY(0);
+                padding: 20px;
+            }
+
+            .experience-box .years {
+                font-size: 40px;
+            }
+
+            .about-features {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            /* Footer */
+            .footer-col {
+                flex-basis: 100%; /* Stack footer columns */
+            }
+
+            .copyright-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+
+        /* For Small Mobile devices (<= 576px) */
+        @media (max-width: 576px) {
+            .header-top-info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 5px;
+            }
+
+            .header-top-info span {
+                margin-right: 0;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+                padding-left: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-info">
+                    <span><i class="fa fa-phone"></i> +012 345 6789</span>
+                    <span><i class="fa fa-envelope"></i> info@example.com</span>
+                    <span><i class="fa fa-clock"></i> Mon - Fri : 09 AM - 09 PM</span>
+                </div>
+                <div class="header-top-social">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/?lang=en-in"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/feed/"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav container">
+            <a href="javascript:void(0);" class="logo">
+                <div class="logo-icon"></div>
+                APEX
+            </a>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="http://127.0.0.1:5500/project.html" class="active">HOME</a></li>
+                    <li><a href="./aboutsus1.html">ABOUT US</a></li>
+                    <li><a href="#">OUR SERVICES</a></li>
+                    <li><a href="#">PAGES <i class="fa fa-caret-down"></i></a></li>
+                    <li><a href="#">CONTACT US</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>About Us</h1>
+                <p><a href="javascript:void(0);">Home</a> / Pages / About</p>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <div class="about-section">
+                <div class="about-image">
+                    <div class="experience-box">
+                        <div class="years">25</div>
+                        <div class="text">Years<br>Experience</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=500&auto=format&fit=crop" alt="A person working on a laptop with medical data displayed.">
+                </div>
+                <div class="about-content">
+                    <div class="section-title">
+                        <span class="subtitle">ABOUT US</span>
+                        <h2>Unique Solutions For Residentials & Industries!</h2>
+                    </div>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                    <div class="about-features">
+                        <span><i class="fa fa-check"></i> Ontime at services</span>
+                        <span><i class="fa fa-check"></i> 24/7 hours services</span>
+                        <span><i class="fa fa-check"></i> Verified professionals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="container" style="padding-top: 0;"> <div class="section-title">
+                <span class="subtitle">OUR TEAM</span>
+                <h2>Our Expert Worker</h2>
+            </div>
+            <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://wallpapercave.com/wp/wp8414102.jpg" alt="A construction worker in a yellow hard hat.">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://media.gettyimages.com/id/102853202/photo/builder-looking-at-documents-on-constructon-site.jpg?s=612x612&w=gi&k=20&c=5D4YUqwVLIZGKj2szVO5Oa8h5J_4UttxSs7LL-VCdhk=" alt="A builder reviewing documents on a construction site.">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://imveloawards.co.za/wp-content/uploads/2022/07/Construction-Companies-Near-Me.jpg" alt="A female construction engineer with a tablet.">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer>
+        <div class="footer-main">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <a href="javascript:void(0);" class="footer-logo">
+                        <div class="logo-icon"></div>
+                        APEX
+                    </a>
+                    <p>Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita.</p>
+                    <div class="social-links">
+                        <a href="javascript:void(0);"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-youtube"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Address</h3>
+                    <p><i class="fa fa-map-marker-alt"></i> 123 Street, New York, USA</p>
+                    <p><i class="fa fa-phone-alt"></i> +012 345 67890</p>
+                    <p><i class="fa fa-envelope"></i> info@example.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                          <li><a href="javascript:void(0);">About Us</a></li>
+                          <li><a href="javascript:void(0);">Contact Us</a></li>
+                          <li><a href="javascript:void(0);">Our Services</a></li>
+                          <li><a href="javascript:void(0);">Terms & Condition</a></li>
+                          <li><a href="javascript:void(0);">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit">SignUp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container copyright-content">
+                <p>&copy; Your Site Name. All Right Reserved.</p>
+                <p>Designed By <a href="javascript:void(0);">HTML Codex</a> Distributed By <a href="javascript:void(0);">ThemeWagon</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <a href="javascript:void(0);" class="back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+</body>
+</html>

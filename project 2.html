@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX - Construction & Renovation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ------------------- */
+        /* Basic Setup & Resets */
+        /* ------------------- */
+        :root {
+            --color-primary: orange; /* Main Orange Color */
+            --color-dark: black;     /* Dark Blue/Black Color */
+            --color-secondary: Gray; /* Light Gray Background */
+            --color-text: black;      /* Standard Paragraph Text */
+            --color-heading: black;   /* Dark Heading Text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-heading);
+            font-weight: 600;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .section-title .subtitle {
+            font-size: 14px;
+            color: var(--color-text);
+            font-weight: 500;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin: 0;
+            padding-left: 20px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        /* ------------------- */
+        /* Header & Navigation */
+        /* ------------------- */
+        .header-top {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top-info span {
+            margin-right: 20px;
+        }
+
+        .header-top-social a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .main-nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative; /* For mobile menu positioning */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--color-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--color-primary);
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+        }
+        
+        .nav-toggle {
+            display: none; /* Hidden by default on desktop */
+            background: none;
+            border: 2px solid var(--color-dark);
+            color: var(--color-dark);
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        /* ------------- */
+        /* Hero Section */
+        /* ------------- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: left;
+            padding: 0; /* Override section padding */
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-content .subtitle {
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 52px;
+            font-weight: 700;
+            margin: 10px 0 20px;
+        }
+        
+        .hero-tags span {
+            border: 1px solid white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        /* -------------- */
+        /* About Section */
+        /* -------------- */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex-basis: 45%;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        .experience-box {
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .experience-box .years {
+            font-size: 50px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .experience-box .text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .about-content {
+            flex-basis: 55%;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+        
+        .about-features {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .about-features span {
+            color: var(--color-heading);
+            font-weight: 500;
+        }
+
+        .about-features i {
+            color: var(--color-primary);
+            margin-right: 8px;
+        }
+
+
+        /* ---------------------- */
+        /* Numbered Services Section */
+        /* ---------------------- */
+        .numbered-services {
+            display: flex;
+            padding: 0; /* Override section padding */
+        }
+        
+        .numbered-service-item {
+            flex: 1;
+            padding: 50px 30px;
+            color: white;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .numbered-service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Different background images for each item */
+        .item-1 { background-image: url('https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?q=80&w=600&auto=format&fit=crop'); }
+        .item-2 { background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=600&auto=format&fit=crop'); }
+        .item-3 { background-image: url('https://c8.alamy.com/comp/2AYB17T/bridge-construction-site-at-dusk-2AYB17T.jpg'); }
+        .item-4 { background-image: url('https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=600&auto=format&fit=crop'); }
+
+        .numbered-service-item * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-number {
+            font-size: 70px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .numbered-service-item h3 {
+            color: white;
+            font-size: 24px;
+            margin-top: -30px; /* Overlap with number */
+            margin-bottom: 15px;
+        }
+        
+        .numbered-service-item p {
+            font-size: 15px;
+            color: gainsboro;
+            margin-bottom: 15px;
+        }
+
+        .numbered-service-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ------------------- */
+        /* Features Section */
+        /* ------------------- */
+        .features-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .features-content {
+            flex-basis: 55%;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .feature-item {
+            flex-basis: calc(50% - 10px);
+        }
+        
+        .feature-item i {
+            color: var(--color-primary);
+            margin-right: 8px;
+        }
+
+        .feature-item h4 {
+            font-size: 16px;
+            display: inline;
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            padding-left: 25px; /* Align with text */
+        }
+        
+        .features-image {
+            flex-basis: 45%;
+            position: relative;
+        }
+
+        .features-image img {
+            width: 100%;
+        }
+        
+        .features-image .experience-box {
+            left: auto;
+            right: 100%;
+            margin-right: -30px; /* Pull it out from the right */
+        }
+
+        /* ------------------- */
+        /* Services Section */
+        /* ------------------- */
+        #services {
+            background-color: whitesmoke;
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .services-header .section-title {
+            margin-bottom: 0;
+        }
+        
+        .services-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .service-card {
+            flex: 1;
+            background-color: white;
+            text-align: center;
+        }
+
+        .service-card-img img {
+            width: 100%;
+            display: block;
+        }
+
+        .service-card-content {
+            padding: 25px;
+        }
+
+        .service-card-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .service-card a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        /* Style for the special orange card */
+        .service-card.orange-bg .service-card-content {
+            background-color: var(--color-primary);
+        }
+        
+        .service-card.orange-bg h3,
+        .service-card.orange-bg p,
+        .service-card.orange-bg a {
+            color: white;
+        }
+
+        /* Additional Services Section (3 cards) */
+        .services-grid-alt {
+            display: flex;
+            gap: 30px;
+        }
+
+        .service-card-alt {
+            flex: 1;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.07);
+        }
+        
+        .service-card-alt img {
+            width: 100%;
+        }
+
+        .service-card-alt-content {
+            padding: 25px;
+        }
+
+        .service-card-alt-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card-alt-content a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* ------------------- */
+        /* Appointment Section */
+        /* ------------------- */
+        .appointment-section {
+            padding: 0;
+            background: linear-gradient(rgba(3, 15, 39, 0.8), rgba(3, 15, 39, 0.8)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            color: white;
+        }
+
+        .appointment-wrapper {
+            display: flex;
+            gap: 50px;
+            padding: 80px 0;
+        }
+        
+        .appointment-info {
+            flex-basis: 50%;
+        }
+
+        .appointment-info h2 {
+            color: white;
+            font-size: 36px;
+            padding-left: 20px;
+            border-left: 4px solid var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .appointment-form {
+            flex-basis: 50%;
+            background-color: var(--color-dark);
+            padding: 40px;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .form-grid input, .form-grid textarea {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid white;
+            padding: 15px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-grid input::placeholder, .form-grid textarea::placeholder {
+            color: gainsboro;
+        }
+
+        .form-group-half {
+            flex-basis: calc(50% - 10px);
+        }
+
+        .form-group-full {
+            flex-basis: 100%;
+        }
+        
+        .appointment-form .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ------------------- */
+        /* Team Section */
+        /* ------------------- */
+        .team-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            flex: 1;
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100%;
+            margin-bottom: -40px; /* Pull the info box up */
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-member-info {
+            background-color: white;
+            padding: 60px 20px 20px 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .team-member-info h3 {
+            font-size: 20px;
+        }
+
+        /* ------------------- */
+        /* Testimonials Section */
+        /* ------------------- */
+        #testimonials {
+            background-color: whitesmoke;
+        }
+        .testimonial-wrapper {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .testimonial-left {
+            flex-basis: 50%;
+        }
+
+        .testimonial-left p {
+            margin: 20px 0;
+        }
+
+        .testimonial-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-heading);
+        }
+
+        .stat-item i {
+            color: var(--color-primary);
+            margin-right: 10px;
+            font-size: 30px;
+        }
+
+        .testimonial-right {
+            flex-basis: 50%;
+        }
+        
+        .testimonial-card {
+            position: relative;
+        }
+        
+        .client-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+        }
+
+        .testimonial-card hr {
+            border: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            width: 50px;
+            margin: 20px 0;
+        }
+
+        .client-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-heading);
+        }
+
+        .testimonial-nav {
+            margin-top: 20px;
+        }
+
+        .testimonial-nav button {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-primary);
+            background: white;
+            color: var(--color-primary);
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        /* ------------- */
+        /* Footer       */
+        /* ------------- */
+        footer {
+            background-color: var(--color-dark);
+            color: gray; /* A light grey for text */
+            font-size: 15px;
+        }
+
+        .footer-main {
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col p i {
+            color: var(--color-primary);
+            margin-right: 10px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            margin-right: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li a {
+            color: gray;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .footer-col ul li a::before {
+            content: '\f054'; /* Font Awesome chevron right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            background-color: black; /* A slightly darker shade */
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .copyright-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .copyright-content a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .copyright-content a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* -------------------- */
+        /* Back to Top Button */
+        /* -------------------- */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--color-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            z-index: 99;
+        }
+
+        /* -------------------- */
+        /* RESPONSIVE STYLES    */
+        /* -------------------- */
+
+        /* ----- Large Tablets (max-width: 992px) ----- */
+        @media (max-width: 992px) {
+            .numbered-services {
+                flex-wrap: wrap;
+            }
+            .numbered-service-item {
+                flex-basis: 50%;
+            }
+            .services-grid, .services-grid-alt, .team-grid {
+                flex-wrap: wrap;
+            }
+            .service-card, .service-card-alt, .team-member {
+                flex-basis: calc(50% - 15px);
+            }
+            .footer-grid {
+                flex-wrap: wrap;
+            }
+            .footer-col {
+                flex-basis: calc(50% - 15px);
+            }
+        }
+
+
+        /* ----- Tablets & Mobile (max-width: 768px) ----- */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            /* -- Navigation -- */
+            .nav-toggle {
+                display: block; /* Show hamburger */
+            }
+            .nav-links {
+                /* The following styles prepare the mobile menu. */
+                /* You will need JavaScript to add a class (e.g., 'nav-open') to this element to make it visible. */
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links ul {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+            .nav-links a {
+                display: block;
+                padding: 15px;
+                border-bottom: none;
+            }
+            .nav-links a:hover, .nav-links a.active {
+                border-bottom: none;
+                background-color: #f9f9f9;
+            }
+
+            /* -- Header Top -- */
+            .header-top-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .header-top-info span:last-child {
+                display: none; /* Hide working hours on small screens */
+            }
+
+            /* -- Hero -- */
+            .hero {
+                height: 60vh;
+                text-align: center;
+            }
+            .hero-content {
+                margin: 0 auto;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-tags {
+                display: flex;
+                justify-content: center;
+            }
+
+            /* -- Layout Stacking -- */
+            .about-section, .features-section, .appointment-wrapper, .testimonial-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .services-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            /* -- About & Features -- */
+            .about-image, .features-image {
+                flex-basis: 100%;
+            }
+            .about-content, .features-content {
+                flex-basis: 100%;
+                text-align: center;
+            }
+            .section-title {
+                text-align: center;
+            }
+            .section-title h2 {
+                border-left: none;
+                border-bottom: 4px solid var(--color-primary);
+                padding-left: 0;
+                padding-bottom: 10px;
+                display: inline-block;
+            }
+            .about-features {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            .experience-box {
+                position: relative;
+                left: 50%;
+                top: -30px;
+                transform: translateX(-50%);
+                width: max-content;
+            }
+            .features-image .experience-box {
+                right: 50%;
+                margin-right: 0;
+                transform: translateX(50%);
+            }
+            .feature-item {
+                flex-basis: 100%;
+                text-align: left;
+            }
+            
+            /* -- Services, Team -- */
+             .service-card, .service-card-alt, .team-member {
+                flex-basis: 100%;
+            }
+            .services-grid, .services-grid-alt, .team-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            /* -- Appointment -- */
+            .appointment-info, .appointment-form {
+                flex-basis: 100%;
+            }
+            .appointment-info {
+                text-align: center;
+            }
+            .appointment-info h2 {
+                border-left: none;
+                border-bottom: 4px solid var(--color-primary);
+                padding-left: 0;
+                padding-bottom: 10px;
+                display: inline-block;
+            }
+            
+            /* -- Testimonials -- */
+            .testimonial-left, .testimonial-right {
+                flex-basis: 100%;
+                text-align: center;
+            }
+            .testimonial-stats {
+                justify-content: center;
+            }
+            .testimonial-card hr {
+                margin: 20px auto;
+            }
+
+            /* -- Footer -- */
+            .footer-col {
+                flex-basis: 100%;
+                text-align: center;
+            }
+            .footer-col ul li a::before {
+                display: none;
+            }
+            .footer-logo, .social-links, .newsletter-form {
+                justify-content: center;
+            }
+            .copyright-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+        
+        /* ----- Small Mobile (max-width: 576px) ----- */
+        @media (max-width: 576px) {
+            .numbered-service-item {
+                flex-basis: 100%;
+            }
+            .header-top-info span {
+                margin-right: 10px;
+                font-size: 12px;
+            }
+            .hero-content h1 {
+                font-size: 30px;
+            }
+            .form-group-half {
+                flex-basis: 100%;
+            }
+            .testimonial-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-info">
+                    <span><i class="fa fa-phone"></i> +012 345 6789</span>
+                    <span><i class="fa fa-envelope"></i> info@example.com</span>
+                    <span><i class="fa fa-clock"></i> Mon - Fri : 09 AM - 09 PM</span>
+                </div>
+                <div class="header-top-social">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/?lang=en-in"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/feed/"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav container">
+            <a href="javascript:void(0);" class="logo">
+                <div class="logo-icon"></div>
+                APEX
+            </a>
+            <button class="nav-toggle" aria-label="toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="http://127.0.0.1:5500/project.html" class="active">HOME</a></li>
+                    <li><a href="./aboutsus1.html">ABOUT US</a></li>
+                    <li><a href="#">OUR SERVICES</a></li>
+                    <li><a href="#">PAGES <i class="fa fa-caret-down"></i></a></li>
+                    <li><a href="#">CONTACT US</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="subtitle">WELCOME TO APEX</span>
+                    <h1>Professional Tiling & Painting Services</h1>
+                    <div class="hero-tags">
+                        <span>Commercial</span>
+                        <span>Residential</span>
+                        <span>Industrial</span>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-primary">More Details</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <div class="about-section">
+                <div class="about-image">
+                    <div class="experience-box">
+                        <div class="years">25</div>
+                        <div class="text">Years<br>Experience</div>
+                    </div>
+                    <img src="https://wallpapercave.com/wp/wp8414112.jpg" alt="Construction Worker">
+                </div>
+                <div class="about-content">
+                    <div class="section-title">
+                        <span class="subtitle">ABOUT US</span>
+                        <h2>Unique Solutions For Residentials & Industries!</h2>
+                    </div>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                    <div class="about-features">
+                        <span><i class="fa fa-check"></i> Ontime at services</span>
+                        <span><i class="fa fa-check"></i> 24/7 hours services</span>
+                        <span><i class="fa fa-check"></i> Verified professionals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="numbered-services">
+            <div class="numbered-service-item item-1">
+                <div class="service-number">01</div>
+                <h3>Construction</h3>
+                <p>Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet.</p>
+                <a href="javascript:void(0);">READ MORE &rarr;</a>
+            </div>
+            <div class="numbered-service-item item-2">
+                <div class="service-number">02</div>
+                <h3>Mechanical</h3>
+                <p>Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet.</p>
+                <a href="javascript:void(0);">READ MORE &rarr;</a>
+            </div>
+            <div class="numbered-service-item item-3">
+                <div class="service-number">03</div>
+                <h3>Architecture</h3>
+                <p>Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet.</p>
+                <a href="javascript:void(0);">READ MORE &rarr;</a>
+            </div>
+            <div class="numbered-service-item item-4">
+                <div class="service-number">04</div>
+                <h3>Interior Design</h3>
+                <p>Aliqu diam amet diam et eos erat ipsum lorem stet lorem sit clita duo justo erat amet.</p>
+                <a href="javascript:void(0);">READ MORE &rarr;</a>
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <div class="features-section">
+                <div class="features-content">
+                    <div class="section-title">
+                        <span class="subtitle">WHY CHOOSE US!</span>
+                        <h2>Our Specialization And Company Features</h2>
+                    </div>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <h4><i class="fa fa-check"></i> Large number of services provided</h4>
+                            <p>Magna sea eos sit dolor, ipsum amet ipsum lorem diam</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4><i class="fa fa-check"></i> 25+ years of professional experience</h4>
+                            <p>Magna sea eos sit dolor, ipsum amet ipsum lorem diam</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4><i class="fa fa-check"></i> A large number of grateful customers</h4>
+                            <p>Magna sea eos sit dolor, ipsum amet ipsum lorem diam</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4><i class="fa fa-check"></i> Always reliable and affordable prices</h4>
+                            <p>Magna sea eos sit dolor, ipsum amet ipsum lorem diam</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-image">
+                    <img src="https://wallpapercave.com/wp/wp1842342.jpg" alt="Construction Worker Smiling">
+                        <div class="experience-box">
+                            <div class="years">25</div>
+                            <div class="text">Years<br>Experience</div>
+                        </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services">
+            <div class="container">
+                <div class="services-header">
+                    <div class="section-title">
+                        <span class="subtitle">OUR SERVICES</span>
+                        <h2>Construction And Renovation Solutions</h2>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-primary">More Services</a>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card orange-bg">
+                        <div class="service-card-img">
+                            <img src="https://wallpaperaccess.com/full/4255581.jpg" alt="Building Construction">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Building Construction</h3>
+                            <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                            <a href="javascript:void(0);">READ MORE &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-img">
+                            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=400&auto=format&fit=crop" alt="Home Maintenance">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Home Maintainance</h3>
+                            <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                            <a href="javascript:void(0);">READ MORE &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-img">
+                            <img src="https://costar.brightspotcdn.com/dims4/default/21ff4ea/2147483647/strip/true/crop/2100x1400+0+0/resize/2100x1400!/quality/100/?url=http:%2F%2Fcostar-brightspot.s3.amazonaws.com%2Fd4%2F78%2Fd125cbad40ecb74c8fa910e66c8b%2Fconstruction.jpg" alt="Renovation">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Renovation and Painting</h3>
+                            <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                            <a href="javascript:void(0);">READ MORE &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="more-services" class="container">
+                    <div class="services-grid-alt">
+                        <div class="service-card-alt">
+                            <img src="https://freelineeng.ae/wp-content/uploads/2022/06/asian-two-business-man-construction-engineers-supervising-progress-construction-project-construction-site.jpg" alt="Wiring and Installation">
+                            <div class="service-card-alt-content">
+                                <h3>Wiring and Installation</h3>
+                                <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                                <a href="javascript:void(0);">READ MORE &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="service-card-alt">
+                            <img src="https://blogtownhub.com/wp-content/uploads/2021/06/Commercial-Construction-Process.jpg" alt="Tiling and Painting">
+                            <div class="service-card-alt-content">
+                                <h3>Tiling and Painting</h3>
+                                <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                                <a href="javascript:void(0);">READ MORE &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="service-card-alt">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.ZjERlb9zczuTSbezf5uLmwHaE8?pid=Api&P=0&h=180" alt="Interior Design">
+                            <div class="service-card-alt-content">
+                                <h3>Interior Design</h3>
+                                <p>Tempor erat elitr rebum at clita dolor diam ipsum sit diam amet diam et eos</p>
+                                <a href="javascript:void(0);">READ MORE &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+        </section>
+
+        <section class="appointment-section">
+            <div class="container appointment-wrapper">
+                <div class="appointment-info">
+                    <span class="subtitle">APPOINTMENT</span>
+                    <h2>A Company Involved In Service And Maintenance</h2>
+                    <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+                </div>
+                <form class="appointment-form">
+                    <div class="form-grid">
+                        <div class="form-group-half">
+                            <input type="text" placeholder="Your Name">
+                        </div>
+                        <div class="form-group-half">
+                            <input type="email" placeholder="Your Email">
+                        </div>
+                        <div class="form-group-half">
+                            <input type="text" placeholder="Your Mobile">
+                        </div>
+                        <div class="form-group-half">
+                            <input type="text" placeholder="Service Type">
+                        </div>
+                        <div class="form-group-full">
+                            <textarea rows="4" placeholder="Message"></textarea>
+                        </div>
+                        <div class="form-group-full">
+                            <button type="submit" class="btn-primary">Get Appointment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="team" class="container">
+            <div class="section-title">
+                <span class="subtitle">OUR TEAM</span>
+                <h2>Our Expert Worker</h2>
+            </div>
+            <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=350&auto=format&fit=crop" alt="Team Member 1">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://tse3.mm.bing.net/th/id/OIF.dsSmS1rqlXKRpMcoVcqnUg?pid=Api&P=0&h=180" alt="Team Member 2">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=350&auto=format&fit=crop" alt="Team Member 3">
+                    <div class="team-member-info">
+                        <h3>Full Name</h3>
+                        <p>Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container testimonial-wrapper">
+                <div class="testimonial-left">
+                    <div class="section-title">
+                        <span class="subtitle">TESTIMONIAL</span>
+                        <h2>What Our Happy Clients Say!</h2>
+                    </div>
+                    <p>Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat.</p>
+                    <div class="testimonial-stats">
+                        <div class="stat-item"><i class="fa fa-users"></i> 123+ <br>Happy Clients</div>
+                        <div class="stat-item"><i class="fa fa-check"></i> 123+ <br>Projects Done</div>
+                    </div>
+                </div>
+                <div class="testimonial-right">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=80&auto=format&fit=crop" alt="Client Avatar" class="client-avatar">
+                        <p>Dolores sed duo clita tempor justo dolor et stet lorem kasd labore dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor erat.</p>
+                        <hr>
+                        <div class="client-name">Client Name</div>
+                        <div class="client-profession">Profession</div>
+                        <div class="testimonial-nav">
+                            <button>&lt;</button>
+                            <button>&gt;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-main">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <a href="javascript:void(0);" class="footer-logo">
+                        <div class="logo-icon"></div>
+                        APEX
+                    </a>
+                    <p>Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita.</p>
+                    <div class="social-links">
+                        <a href="javascript:void(0);"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-youtube"></i></a>
+                        <a href="javascript:void(0);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Address</h3>
+                    <p><i class="fa fa-map-marker-alt"></i> 123 Street, New York, USA</p>
+                    <p><i class="fa fa-phone-alt"></i> +012 345 67890</p>
+                    <p><i class="fa fa-envelope"></i> info@example.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="javascript:void(0);">About Us</a></li>
+                        <li><a href="javascript:void(0);">Contact Us</a></li>
+                        <li><a href="javascript:void(0);">Our Services</a></li>
+                        <li><a href="javascript:void(0);">Terms & Condition</a></li>
+                        <li><a href="javascript:void(0);">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit">SignUp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container copyright-content">
+                <p>&copy; Your Site Name. All Right Reserved.</p>
+                <p>Designed By <a href="javascript:void(0);">HTML Codex</a> Distributed By <a href="javascript:void(0);">ThemeWagon</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <a href="#" class="back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+</body>
+</html>
